@@ -1,0 +1,127 @@
+td{white-space:nowrap;}
+.listbody
+{
+	PADDING-BOTTOM: 0px; LIST-STYLE-TYPE: none; MARGIN: 0px; PADDING-LEFT: 0px; PADDING-RIGHT: 0px; FLOAT: left; PADDING-TOP: 0px
+}
+.listleft {
+	BORDER-BOTTOM: #999999 2px solid; BORDER-LEFT: #999999 2px solid; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: 630px; PADDING-RIGHT: 0px; BORDER-TOP: #999999 2px solid; BORDER-RIGHT: #ff0000 0px solid; PADDING-TOP: 0px
+}
+.listleft TABLE {
+	PADDING-BOTTOM: 0px; PADDING-LEFT: 0px; PADDING-RIGHT: 0px; PADDING-TOP: 0px
+}
+.listright {
+	BORDER-BOTTOM: #ffff00 2px solid; MARGIN: 0px; WIDTH: 350px; BORDER-TOP: #ffff00 2px solid; BORDER-RIGHT: #ffff00 2px solid
+}
+.contenttitle {
+	BACKGROUND-COLOR: #999999; PADDING-LEFT: 2px; HEIGHT: 20px; COLOR: #ffffff; FONT-WEIGHT: bold
+}
+.contentbody {
+	BACKGROUND-COLOR: #e0e0e0; PADDING-LEFT: 2px; HEIGHT: 28px
+}
+.itemrowstyle {
+	BORDER-BOTTOM: #999999 2px solid; BORDER-LEFT: #999999 2px solid; BORDER-TOP: #999999 2px solid; BORDER-RIGHT: #e0e0e0 2px solid
+}
+.itemleftborder {
+	BORDER-BOTTOM: #ffff00 2px solid; BORDER-LEFT: #ffff00 2px solid; BORDER-TOP: #ffff00 2px solid
+}
+.itemrightborder {
+	BORDER-BOTTOM: #ffff00 2px solid; BORDER-TOP: #ffff00 2px solid; BORDER-RIGHT: #ffff00 2px solid
+}
+#maindata TR {
+	HEIGHT: 30px
+}
+.tableLevel2 {
+	BACKGROUND-COLOR: #afafaf
+}
+.tableLevel3 {
+	BACKGROUND-COLOR: #afafaf
+}
+.tableLevel4 {
+	BACKGROUND-COLOR: #afafaf
+}
+.tableLevel2 TH {
+	BORDER-LEFT: #dfdfdf 1px solid; HEIGHT: 30px; BORDER-TOP: #dfdfdf 1px solid
+}
+.tableLevel3 TH {
+	BORDER-LEFT: #dfdfdf 1px solid; HEIGHT: 30px; BORDER-TOP: #dfdfdf 1px solid
+}
+.tableLevel4 TH {
+	BORDER-LEFT: #dfdfdf 1px solid; HEIGHT: 30px; BORDER-TOP: #dfdfdf 1px solid
+}
+.tableLevel2 TD {
+	BACKGROUND-COLOR: #e0e0e0; PADDING-LEFT: 2px; PADDING-RIGHT: 2px; HEIGHT: 26px
+}
+.tableLevel3 TD {
+	BACKGROUND-COLOR: #e0e0e0; PADDING-LEFT: 2px; PADDING-RIGHT: 2px; HEIGHT: 26px
+}
+.tableLevel4 TD {
+	BACKGROUND-COLOR: #e0e0e0; PADDING-LEFT: 2px; PADDING-RIGHT: 2px; HEIGHT: 26px
+}
+.tableLevel3 INPUT {
+	WIDTH: 120px; MARGIN-LEFT: 2px; MARGIN-RIGHT: 2px
+}
+.ListContentTitle2 {
+	BACKGROUND-COLOR: #6f9fdf
+}
+.ListContentRow2 {
+	BACKGROUND-COLOR: #ffe0e0
+}
+.ListHeader {
+	BORDER-BOTTOM: #afafaf 0px solid; BORDER-LEFT: #afafaf 2px solid; PADDING-BOTTOM: 0px; PADDING-LEFT: 0px; WIDTH: 980px; PADDING-RIGHT: 0px; HEIGHT: 30px; BORDER-TOP: #afafaf 2px solid; BORDER-RIGHT: #afafaf 2px solid; PADDING-TOP: 0px
+}
+.ListHeader TABLE {
+	BORDER-BOTTOM: #afafaf 1px solid; PADDING-BOTTOM: 0px; PADDING-LEFT: 0px; WIDTH: 100%; PADDING-RIGHT: 0px; HEIGHT: 28px; PADDING-TOP: 0px
+}
+.ListContent {
+	BORDER-BOTTOM: #afafaf 2px solid; BORDER-LEFT: #afafaf 2px solid; WIDTH: 980px; HEIGHT: 180px; OVERFLOW: scroll; BORDER-TOP: #afafaf 0px solid; BORDER-RIGHT: #afafaf 2px solid
+}
+.ListHeader2 {
+	BORDER-BOTTOM: #ffff00 0px solid; BORDER-LEFT: #ffff00 2px solid; PADDING-BOTTOM: 0px; PADDING-LEFT: 0px; WIDTH: 980px; PADDING-RIGHT: 0px; HEIGHT: 30px; BORDER-TOP: #ffff00 2px solid; BORDER-RIGHT: #ffff00 2px solid; PADDING-TOP: 0px
+}
+.ListHeader2 TABLE {
+	BORDER-BOTTOM: #afafaf 1px solid; PADDING-BOTTOM: 0px; PADDING-LEFT: 0px; WIDTH: 100%; PADDING-RIGHT: 0px; HEIGHT: 28px; PADDING-TOP: 0px
+}
+.ListContent2 {
+	BORDER-BOTTOM: #ffff00 2px solid; BORDER-LEFT: #ffff00 2px solid; WIDTH: 980px; HEIGHT: 180px; OVERFLOW: scroll; BORDER-TOP: #ffff00 0px solid; BORDER-RIGHT: #ffff00 2px solid
+}
+.swf_list_left { width:150px; overflow:hidden;}
+.swf_list_right { width:20px; }
+.swf_list_right a { font-size: 0; display: block; height: 10px; width: 10px; background-image: url(./cancelbutton.gif);
+	background-repeat: no-repeat; background-position: -10px 0px; float: right;}
+.swf_list_right a:hover{ background-position: 0px 0px; }
+
+.inputDateYear{width:55px;}
+.inputDateMonth{width:50px;}
+.inputDateDay{width:50px;}
+
+.hiddenFirst{
+  visibility:hidden;
+    display:none;
+}
+.displayFirst
+{
+  visibility:visible;  
+}
+
+ul{ margin:0px; padding:0px;  list-style-type:none;  }
+li { margin:0px; padding:0px; float:left;  }
+
+.Bold{
+  font-weight:bold;
+}
+*, body, td, th, input, select, textarea { font-family: Arial; font-size: 12px;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

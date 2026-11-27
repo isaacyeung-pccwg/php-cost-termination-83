@@ -1,0 +1,170 @@
+body { margin-left: 0px; margin-top: 0px; }
+table{ padding:0px; }
+#maindata tr { height:18px; }
+.ReadOnlyInput{ background-color:#cfcfcf;  }
+.inputDateYear { width:55px; }
+.inputDateMonth{ width:50px; }
+.inputDateDay{ width:50px; }
+.ContentOuterDiv { border: #afafaf 2px solid; width: 930px; margin-top:5px; overflow: hidden;}
+.ContentOuterDiv2 { border: #ff0000 2px solid; width: 930px; margin-top:5px; }
+.ListHeader { width:100%; height:30px; padding:0px;  }
+.ListHeader table { border-bottom: #afafaf 1px solid; padding-bottom: 0px; padding-left: 0px; width: 100%; padding-right: 0px; height: 28px; padding-top: 0px; }
+.ListContent { width:100%; height: 180px; overflow: scroll; }
+.tableLevel  { background-color: #afafaf;}
+.tableLevel th {  padding-left:0px; text-indent:0px; text-align:center; }
+.tableLevel td { height:30px; background-color: #e0e0e0; cursor:pointer; }
+.tableLevel input { margin-left:2px; margin-right:2px; }
+#DataTableLevel2Header th { height:32px; border-left:solid 1px #dfdfef; border-top:solid 1px #dfdfef; }
+#DataTableLevel2 td { border-left:solid 1px #efefef;  }
+#DataTableLevel3Header th { border-left:solid 1px #dfdfef; border-top:solid 1px #dfdfef; }
+#DataTableLevel3 td { border-left:solid 1px #efefef;  }
+#DataTableLevel4Header th { border-left:solid 1px #dfdfef; border-top:solid 1px #dfdfef; }
+#DataTableLevel4 td { border-left:solid 1px #efefef; height:25px;  }
+#DataTableLevel3aHeader th { border-left:solid 1px #dfdfef; border-top:solid 1px #dfdfef; }
+#DataTableLevel3a td { border-left:solid 1px #efefef;  }
+#DataTableLevel4aHeader th { border-left:solid 1px #dfdfef; border-top:solid 1px #dfdfef; }
+#DataTableLevel4a td { border-left:solid 1px #efefef; height:25px;  }
+#DataTableLevel5Header th { border-left:solid 1px #dfdfef; border-top:solid 1px #dfdfef; }
+#DataTableLevel5 td { border-left:solid 1px #efefef; height:25px;  }
+
+.class_PONumber{ width:110px; }
+.class_InvLine { width:50px; }
+.class_UnitPrice{ width:80px; text-align: right;  }
+.class_VendorCode { width:130px; }
+.class_Qty{ width:80px; text-align:right; }
+.class_Description{width:130px;}
+.class_InvoiceAmount{ width:80px; text-align:right; }
+/*.class_PayAmount{ width:80px; text-align:right;}*/
+.class_Qnantity{ width:80px; text-align:right; }
+.class_CostItemID { background-color:#efefef; width:95%}
+.class_CostItemID img {border-width:0px; }
+.class_OriginalInvLine { background-color:#efefef; width:97% }
+.class_OriginalInvLine img {border-width:0px; }
+.class_PaQuantity {width:97%}
+.class_PaAmount {width:97%}
+.class_CrQuantity {width:97%}
+.class_CrAmount {width:97%}
+.class_MCrQuantity {width:97%}
+
+.column_InvoiceLine { width:30px; padding-left:1px; text-align:center; }
+.column_LineStatus { width:160px; padding-left:1px; }
+.column_VendorRef { width:140px; padding-left:1px; }
+.column_PONum { width:100px; padding-left:1px; }
+.column_PeriodFrom { width:80px; padding-left:1px; }
+.column_PeriodTo { width:80px; padding-left:1px; }
+.column_Description { width:150px; padding-left:1px; }
+.column_InvAmount { width:100px; padding-left:1px; }
+.column_InvoiceAmountUSD { width:100px; padding-left:1px; }
+.column_PaidAmount { width:100px; padding-left:1px; }
+.column_PaidAmountUSD { width:100px; padding-left:1px; }
+.column_PaymentAmount { width:100px; padding-left:1px; }
+.column_PaymentAmountUSD { width:100px; padding-left:1px; }
+.column_DisputeAmount { width:100px; padding-left:1px; }
+.column_DisputeAmountUSD { width:100px; padding-left:1px; }
+.column_CNOffSetAmount { width:100px; padding-left:1px; }
+.column_CNOffSetAmountUSD { width:100px; padding-left:1px; }
+.column_InvWithHoldAmount { width:100px; padding-left:1px; }
+.column_InvWithHoldAmountUSD { width:100px; padding-left:1px; }
+.column_GLCode { width:150px; padding-left:1px; }
+
+.column_Item{width:40px; padding-left:1px;}
+.column_CostType{ width:100px; padding-left:1px;}
+.column_CostItemID{ width:90px; padding-left:1px;}
+.column_VendorCircuitID{ width:100px; padding-left:1px;}
+.column_VendorRefNo{ width:100px; padding-left:1px;}
+.column_PONumber{ width:90px; padding-left:1px; }
+.column_POLineNum{ width:60px; padding-left:1px; }
+.column_OrCurrency{ width:70px; padding-left:1px; }
+.column_OrUnitPrice{ width:90px; padding-left:1px; }
+.column_OrQuantity{ width:70px; padding-left:1px; }
+.column_OrAmount{ width:100px; padding-left:1px; }
+.column_OrAmountUSD{ width:100px; padding-left:1px; }
+.column_ReQuantity{ width:70px; padding-left:1px; }
+.column_ReAmount{ width:100px; padding-left:1px; }
+.column_ReAmountUSD{ width:100px; padding-left:1px; }
+.column_SeQuantity{ width:100px; padding-left:1px; }
+.column_SeAmount{ width:100px; padding-left:1px; }
+.column_SeAmountUSD{ width:100px; padding-left:1px; }
+.column_SeActualAmountUSD{ width:180px; padding-left:1px; }
+.column_PaQuantity{ width:100px; padding-left:1px; }
+.column_PaAmount{ width:100px; padding-left:1px; }
+.column_PaAmountUSD{ width:100px; padding-left:1px; }
+.column_CreateUser{ width:130px; padding-left:1px; }
+.column_CreateDate{ width:130px; padding-left:1px; }
+.column_LastUpdUser{ width:130px; padding-left:1px; }
+.column_LastUpdDate{ width:130px; padding-left:1px; }
+
+.column_ConfirmDate{ width:80px; padding-left:1px; }
+.column_ReDateFrom{ width:80px; padding-left:1px; }
+.column_ReDateTo{ width:80px; padding-left:1px; }
+.column_ReQuantity{ width:80px; padding-left:1px; }
+.column_SeQuantity{ width:80px; padding-left:1px; }
+.column_SeRemainingQuantity{ width:80px; padding-left:1px; }
+
+.column_CNType{ width:50px; padding-left:1px; }
+.column_OriginalInvoiceID{ width:50px; padding-left:1px; }
+.column_OriginalInvLine{ width:50px; padding-left:1px; }
+.column_PaidCurrency{ width:70px; padding-left:1px; }
+.column_PaidUnitPrice{ width:100px; padding-left:1px; }
+.column_PaidQuantity{ width:100px; padding-left:1px; }
+.column_PaidAmount{ width:100px; padding-left:1px; }
+/*.column_PaidAmountUSD{ width:100px; padding-left:1px; }*/
+.column_CrdQuantity{ width:100px; padding-left:1px; }
+.column_CrdAmount{ width:100px; padding-left:1px; }
+.column_CrdAmountUSD{ width:100px; padding-left:1px; }
+.column_WithholdAmount{ width:100px; padding-left:1px; }
+.column_WithholdAmountUSD{ width:100px; padding-left:1px; }
+.column_CrQuantity{ width:100px; padding-left:1px; }
+.column_CrAmount{ width:100px; padding-left:1px; }
+.column_CrAmountUSD{ width:100px; padding-left:1px; }
+.column_DebitMemoNo{ width:130px; padding-left:1px; }
+
+.column_MPaidQuantity{ width:110px; padding-left:1px; }
+.column_MCrdQuantity{ width:100px; padding-left:1px; }
+.column_MCrdRemainingQuantity{ width:100px; padding-left:1px; }
+.column_MCrQuantity{ width:100px; padding-left:1px; }
+
+.column_VoucherNum{ width:80px; padding-left:1px; }
+.column_DMNum{ width:130px; padding-left:1px; }
+.column_DisbNum{ width:130px; padding-left:1px; }
+.column_DisbCurrency{ width:70px; padding-left:1px; }
+.column_DisbAmount{ width:100px; padding-left:1px; }
+.column_PaymentDate{ width:80px; padding-left:1px; }
+.column_PaymentReference{ width:130px; padding-left:1px; }
+.column_BankReference{ width:150px; padding-left:1px; }
+.column_PSettledAmt{ width:100px; padding-left:1px; }
+
+#EventLogListTable { background-color:#afafaf;  width:930px; }
+#EventLogEditTable { margin-top:8px; }
+#EventLogEditTable td { padding:5px; height:34px; }PageButtonArea
+#InvEventLogListTable { background-color:#afafaf; }
+#InvEventLogEditTable { margin-top:8px; }
+#InvEventLogEditTable td { padding:5px; height:34px; }
+.EventLogOddRow  td {  padding-left:2px; background-color:#f0f1fd;  }
+.EventLogEvenRow  td { padding-left:2px; background-color:#e6f1f4;  }
+
+.EventLogOddRow ul, .EventLogEvenRow ul { list-style-type:none; padding:0px; margin:0px; }
+.EventLogOddRow li, .EventLogEvenRow li { float:left; padding:0px; margin:0px;  }
+
+#EventLogEditTable ul { margin:0px; padding:0px; }
+#InvEventLogEditTable ul { margin:0px; padding:0px; }
+.swf_list_left { float:left;  overflow:hidden; display: inline }
+.swf_list_right { float:right; width:20px; padding-top:2px;  }
+.swf_list_right a { font-size: 0; display: block; height: 10px; width: 10px; background-image: url(./cancelbutton.gif);
+	background-repeat: no-repeat; background-position: -10px 0px; float: right;}
+.swf_list_right a:hover{ background-position: 0px 0px; }
+
+.PageButtonArea input { margin-top:5px; margin-left: 10px; margin-right:10px; }
+/* fung edit */
+.PageButtonArea21 {  margin-right:5px; width:400px; height:40px; padding-top:5px; overflow:auto; float:left;  }
+/* fung edit end */
+.PageButtonArea21 input { margin-left: 3px; margin-right:3px; }
+/* fung edit */
+.PageButtonArea23 { margin-left: 5px; width:300px; height:40px; padding-top:5px; overflow:auto; float:right;  }
+/* fung edit end */
+.PageButtonArea23 input { margin-left: 3px; margin-right:3px; }
+
+.LineStepButtom { display:none; }
+.LineStatusButtom { display:none; }
+
+*, body, td, th, input, select, textarea { font-family: Arial; font-size: 12px;}

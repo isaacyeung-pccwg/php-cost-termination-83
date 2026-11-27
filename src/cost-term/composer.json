@@ -1,0 +1,18 @@
+{
+  "name": "vendor_name/purchase-request",
+  "description": "description",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "small",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+    "php": "8.1.8",
+    "google/cloud-pubsub": "^1.30",
+    "spatie/async": "^1.5",
+    "guzzlehttp/guzzle": "^7.0"
+  }
+}

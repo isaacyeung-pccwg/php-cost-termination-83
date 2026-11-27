@@ -1,0 +1,1 @@
+<?php header("location:All_User_CR_do.php");

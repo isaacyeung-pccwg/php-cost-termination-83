@@ -1,0 +1,5 @@
+function searchSubmit(){
+  
+  
+  return true;
+}

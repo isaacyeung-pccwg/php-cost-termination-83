@@ -1,0 +1,928 @@
+<?php 
+  //$GpsAuth = NULL;
+  include_once(getenv("INSIGHT_CONFIG"));
+  include_once($insight_phpInc_path . "/encrypt.inc.php");
+  //include_once($insight_phpInc_path . "/auth.inc.php");
+  include_once($insight_phpInc_path . "/function.inc.php");
+  include_once($insight_phpInc_path . "/email.inc.php");
+
+  // get action date
+  $date=date("Y-m-d H:i:s");
+  
+  //---test email duplicate
+  //$i=0;
+  //------end test
+  
+  // get the all info 
+  //modified by karen 2004-11-16
+  /*
+  
+  $SQL="SELECT *
+  FROM tblChqReq
+  WHERE ID= '$ID' ";
+  */
+  
+   $SQL="SELECT tblChqReq.*, 
+    tblChqReqSer.ACName,
+    tblVendor.CoName AS VendorName
+    FROM tblChqReq 
+    LEFT JOIN tblChqReqSer  ON tblChqReqSer.ACCode=tblChqReq.PurchaseType
+    LEFT JOIN tblVendor ON tblVendor.ID=tblChqReq.Vendor 
+    WHERE tblChqReq.ID='$ID'";
+  
+  $result=mysqli_query($insightDBLink,$SQL);
+  $matchrow=mysqli_fetch_object($result);
+  $requester=$matchrow->Requester;
+  $crref=$matchrow->CRRefNo;
+  $formtype=$matchrow->Type;
+  $offset=$matchrow->OffSet;
+   $Approver=$matchrow->NoOfApprover;
+  $Approver1=$matchrow->Approver1;
+  $Approver2=$matchrow->Approver2;
+  $Approver3=$matchrow->Approver3;
+  $ReqDate=$matchrow->ReqDate;
+  
+   $SQL="SELECT tblCountry.Currency AS Ccy FROM tblStaffInfo
+       	LEFT JOIN tblCountry on OfficeLocation=tblCountry.ID
+       	WHERE LoginName='$matchrow->Requester'";
+    $ccy_result=mysqli_query($insightDBLink,$SQL);
+    $ccy_row=mysqli_fetch_object($ccy_result);
+    if($matchrow->Ccy=='') $Ccy=$ccy_row->Ccy;
+    else $Ccy=$matchrow->Ccy;
+  
+  $PurchaseID=$matchrow->PurchaseType;
+  $PurchaseType=$matchrow->ACName;
+  $ChqAmt=$matchrow->ChqAmt;
+  $Description=$matchrow->Description;
+  $Vendor=$matchrow->VendorName;
+  $Payee=$matchrow->Payee;
+  $DueDate=$matchrow->DueDate;
+  $CircuitInfo=$matchrow->CircuitInfo;
+  $FinApprover=$matchrow->FinApprover;
+  $Processor=$matchrow->ProcessedBy;
+  $Processor_2=$matchrow->ProcessedBy_2;
+  
+  //==============================================
+  //Check if he is an approver of that application
+  //==============================================
+  if(($username!=$matchrow->Approver1)&&($username!=$matchrow->Approver2)&&($username!=$matchrow->Approver3)){
+    echo "<font>Sorry your username is incorrect or you are not the approver of this application!!</font>";
+    exit();
+  }
+  
+  //==============================================
+  //Check password
+  //==============================================
+  $login_success=ChkLogin($username, $password);
+  if(!$login_success){
+    echo "<font>Sorry your password is incorrect!!</font>";
+    exit();
+  }
+  
+  //==============================================
+  //Check if approver already take action
+  //==============================================
+  if($username==$matchrow->Approver1){
+    $ChkStatus = $matchrow->Status1;
+  }
+  else if($username==$matchrow->Approver2){
+    $ChkStatus = $matchrow->Status2;
+  }
+  else if($username==$matchrow->Approver3){
+    $ChkStatus = $matchrow->Status3;
+  }
+  
+  
+  if($matchrow->FormStatus!='W' && $ChkStatus=='W'){
+    if($matchrow->FormStatus=='A'){
+      $str='approved.';
+    }
+    else if($matchrow->FormStatus=='P'){
+      $str='processed.';
+    }
+    else if($matchrow->FormStatus=='D'){
+      $str='denied.';
+    }
+    else if($matchrow->FormStatus=='C'){
+      $str='cancelled.';
+    }
+    else if($matchrow->FormStatus=='H'){
+      $str='held.';
+    }
+    echo "<font>Please notice that the application is already be ".$str." You don't have to approve again!! Thank you!</font>";
+    exit();
+  }
+  
+ /*
+  if($ChkStatus!='W'){
+    if($ChkStatus=='A'){
+      $str='approved.';
+    }
+    else if($ChkStatus=='P'){
+      $str='processed.';
+    }
+    else if($ChkStatus=='D'){
+      $str='denied.';
+    }
+    else if($ChkStatus=='C'){
+      $str='cancelled.';
+    }
+    else if($ChkStatus=='H'){
+      $str='held.';
+    }
+    
+    echo "<font>Please notice that the application is already be ".$str.
+      "You don't have to approve again!! Thank you!</font>";
+    exit();
+  }
+*/  
+  
+  if($appr_action=="1") $Action="approve"; 
+  else if($appr_action=="2") $Action="deny"; 
+  else if ($appr_action=="3") $Action="hold";
+  else{
+  	echo "<font>Sorry! You haven't select your option.</font>";
+    	exit();
+  }
+  
+  
+  //==============================================
+  // Action taken
+  //==============================================
+  
+  if(trim($Action)=='approve'){
+    
+    //---test email duplicate
+    //$i++;
+    //------end test
+    
+    if(EmailFrmAppr('approved')){
+    	
+      if($FinAppr=='1'){
+    	 $SQL="UPDATE tblChqReq SET FinApprStatus='A', FinApprDate='$date', FormStatus='A'
+    	 	WHERE ID=".$ID;
+    
+        //echo "<BR>".$SQL;
+        $result=mysqli_query($insightDBLink,$SQL);
+      	EmailToProc();
+      }else{
+      	if($matchrow->Approver1==$username){
+      		$str="Status1='A', Date1='".$date."'";
+      	}
+      	else if($matchrow->Approver2==$username){
+      		 $str.="Status2='A' , Date2='".$date."'";
+      	}
+      	else if($matchrow->Approver3==$username){
+       		$str.="Status3='A' , Date3='".$date."'";
+      	}
+    
+      	$SQL="UPDATE tblChqReq SET ";
+      	$SQL.= $str." WHERE ID=".$ID;
+    
+      	$result=mysqli_query($insightDBLink,$SQL);
+    
+      	//check if all approver approve the request
+      	$SQL="SELECT NoOfApprover, Status1, Status2, Status3
+      		  FROM tblChqReq
+        	WHERE ID= '$ID' ";
+      	$result=mysqli_query($insightDBLink,$SQL);
+      	$chkrow=mysqli_fetch_object($result);
+    
+      	$num=$chkrow->NoOfApprover;
+      	$allappr=0;
+      	
+      	if($num==1){
+        	if($chkrow->Status1=='A'){
+        		  $SQL="UPDATE tblChqReq
+        		    SET FormStatus='WF'
+        		    WHERE ID= '$ID' ";
+        		  $result=mysqli_query($insightDBLink,$SQL);
+        		  $allappr=1;
+        	}  
+      	}
+      	else if ($num==2){
+      		if($chkrow->Status1=='A' && $chkrow->Status2=='A'){
+          		$SQL="UPDATE tblChqReq
+          		  SET FormStatus='WF'
+          		  WHERE ID= '$ID' ";
+          		$result=mysqli_query($insightDBLink,$SQL);
+          		$allappr=1;
+        	}  
+      	}
+      	else if ($num==3){
+      	  	if($chkrow->Status1=='A' && $chkrow->Status2=='A' && $chkrow->Status3=='A'){
+          		$SQL="UPDATE tblChqReq
+            			SET FormStatus='WF'
+            			WHERE ID= '$ID' ";
+          		$result=mysqli_query($insightDBLink,$SQL);
+          		$allappr=1;
+        	}
+      	}
+      	
+      	if($allappr) EmailToFinAppr();
+      }//end if-else	
+    $error=0;  
+    }
+  }else if(trim($Action)=='deny'){
+  
+    if(EmailFrmAppr('denied')){
+       	if($FinAppr=='1'){
+        	 //modified by karen 2004-10-18 - FinAppr_Comments
+        	 $SQL="UPDATE tblChqReq SET FinApprStatus='D', FinApprDate='$date', FormStatus='D'
+    	 		WHERE ID=".$ID;
+    
+    		 //echo "<BR>".$SQL;
+    		 $result=mysqli_query($insightDBLink,$SQL);
+	}else{
+ 		if($matchrow->Approver1==$username){
+       			$str="Status1='D', Date1='".$date."', FormStatus='D'";
+      		}
+      		else if($matchrow->Approver2==$username){
+       			$str.="Status2='D' , Date2='".$date."', FormStatus='D'";
+      		}
+      		else if($matchrow->Approver3==$username){
+       			$str.="Status3='D' , Date3='".$date."', FormStatus='D'";
+      		}
+     
+      		$SQL="UPDATE tblChqReq SET ";
+      		$SQL.= $str." WHERE ID=".$ID;
+    
+      		$result=mysqli_query($insightDBLink,$SQL);
+ 	
+ 	}//end if-else
+      $error=0;
+    }  
+  }else if(trim($Action)=='hold'){
+  
+    if(EmailFrmAppr('on hold')){
+    	
+      if($FinAppr=='1'){
+    	 	 //modified by karen 2004-10-11 remove $comments
+    		
+    	 	$SQL="UPDATE tblChqReq SET FinApprStatus='H', HoldReason='$HoldReason', FinApprDate='$date', FormStatus='H'
+    	 		WHERE ID=".$ID;
+    
+        	//echo "<BR>".$SQL;
+        	$result=mysqli_query($insightDBLink,$SQL);
+       }else{
+      		if($matchrow->Approver1==$username){
+       			$str="Status1='H', Date1='".$date."', FormStatus='H', HoldReason='$HoldReason'";
+      		}
+      		else if($matchrow->Approver2==$username){
+       			$str.="Status2='H' , Date2='".$date."', FormStatus='H', HoldReason='$HoldReason'";
+      		}
+      		else if($matchrow->Approver3==$username){
+       			$str.="Status3='H' , Date3='".$date."', FormStatus='H', HoldReason='$HoldReason'";
+      		}
+     
+      		$SQL="UPDATE tblChqReq SET ";
+      		$SQL.= $str." WHERE ID=".$ID;
+    
+      		$result=mysqli_query($insightDBLink,$SQL);
+       }//end if-else	
+      
+      $error=0;
+    }    
+  }else{
+    echo "error";
+    $error=1;
+    
+  }  
+  
+  function EmailFrmAppr($type){
+  
+  global $requester;
+  global $username;
+  global $ID;
+  global $crref;
+  global $formtype;
+  global $server_path;
+  global $HoldReason;
+  
+  //---test email duplicate
+  //global $i;
+  //global $date;
+  //$test_rpt[]='karenm@corporate-access.com';
+  //$test_sub=$crref."-- test i vlue : ".$i."--".$date;
+  //$test_msg="test";
+  //$test_hd='karenm@corporate-access.com';
+  //$test_Title='karenm@corporate-access.com';
+  //smtp_mail($test_rpt, $test_sub, $test_msg, $test_hd, $test_Title);
+  //------end test
+  
+    //send email to requester
+  
+    //get requester email
+    $SQL="SELECT Email 
+      FROM tblStaffInfo
+      WHERE LoginName='$requester'";
+    $result=mysqli_query($insightDBLink,$SQL);  
+    $reqrow=mysqli_fetch_object($result);
+    
+    
+    //get approver name & email
+    $SQL="SELECT Email, StaffNameFirst, StaffNameLast, StaffNickname      
+      FROM tblStaffInfo
+      WHERE LoginName='$username'";
+    $result=mysqli_query($insightDBLink,$SQL);  
+    $approw=mysqli_fetch_object($result);
+    if($approw->StaffNickname=='')
+      $FromTitle=$approw->StaffNameLast." ".$approw->StaffNameFirst;
+    else
+      $FromTitle=$approw->StaffNickname." ".$approw->StaffNameLast;
+   
+  
+    // recipients
+    $recipient[]=$reqrow->Email;
+    
+    
+    // get logistic offcer email if the payment requisition has
+    // no good rec reason
+    $SQL="SELECT NoRecReason FROM tblChqReq WHERE ID='$ID'";
+    $rec_res=mysqli_query($insightDBLink,$SQL);
+    $rec_row=mysqli_fetch_object($rec_res);
+    if($rec_row->NoRecReason){
+    		$SQL="SELECT tblStaffInfo.Email FROM tblStaffGps
+    				LEFT JOIN tblStaffInfo ON tblStaffInfo.LoginName=tblStaffGps.LoginName
+   	   			WHERE tblStaffGps.GroupID='LG'";
+  		//echo $SQL."<br>";
+  		$lg_res=mysqli_query($insightDBLink,$SQL);
+  
+  		while($lg_row=mysqli_fetch_object($lg_res)){
+  			$Cc[] = $lg_row->Email;
+  		}
+    }
+    
+    // subject
+    $subject = "Your Payment Requisition : ".$crref." is ".$type;
+
+    // sender mail 
+    $headers=$approw->Email;
+    
+    
+  	
+    // message
+    $message .= "This is to notify you that your payment requisition application is ".$type." by ";
+    $message .= $FromTitle."\r\n";
+    $message .= "Reference number : ";
+    $message .= $crref."\r\n";
+    if($type=='on hold'){
+    		$message .= "Hold Reason : $HoldReason\r\n";
+    }
+    
+    if($formtype=='Cost'){
+      $message .= "$server_path/eForm/Finance/CR/Cost_ShowRec.php?ID=";
+    }
+    else{
+      $message .= "$server_path/eForm/Finance/CR/ShowRec.php?ID=";
+    }
+    $message .= $ID;
+    if($type=='approved'){
+      $message .="&Action=appr";
+    }
+    else if ($type=='denied'){
+      $message .="&Action=den";
+    }
+    else if ($type=='on hold'){
+      $message .="&Action=hold";
+    }
+  
+    /*$headers .= "From: <$sender>\n";
+    $headers .= "X-Sender: <$sender>\n";
+    $headers .= "Return-Path: <$sender>\n"; // Return path for errors
+    */
+
+    // here I send the email
+    if(smtp_mailcc($recipient,$recipient, $subject, $message, $headers, $FromTitle, $Cc)){
+      $send=1;
+      return true;
+    }else{
+      $send=0;
+      return false;
+    }  
+  }
+ 
+ 
+ 
+  //modified by karen 2004-09-23
+function EmailToFinAppr(){
+ 	
+ 	global $requester;
+    	global $Approver;
+    	global $Approver1;
+    	global $Approver2;
+    	global $Approver3;
+    	global $PHP_AUTH_USER;
+    	global $ID;
+    	global $crref;
+    	global $ReqDate;
+    	
+    	global $server_path;
+    	global $HoldReason;
+        global $formtype;
+        
+        global $Ccy;
+        global $PurchaseType;
+        global $PurchaseID;
+        global $ChqAmt;
+        global $Description;
+        global $Vendor;
+        global $Payee;
+        global $DueDate;
+        global $CircuitInfo;
+        global $FinApprover;
+        
+        
+    	
+    	// get requester location currency
+   	$SQL="SELECT tblCountry.Currency AS Ccy FROM tblStaffInfo 
+   		LEFT JOIN tblCountry on OfficeLocation=tblCountry.ID 
+   		WHERE LoginName='$requester'";
+        $ccy_result=mysqli_query($insightDBLink,$SQL);
+        $ccy_row=mysqli_fetch_object($ccy_result);
+  
+  	//get requester email
+  	$SQL="SELECT Email, StaffNameFirst, StaffNameLast, StaffNickname 
+  	  FROM tblStaffInfo
+  	  WHERE LoginName='$requester'";
+  	$result=mysqli_query($insightDBLink,$SQL);  
+  	$reqrow=mysqli_fetch_object($result);
+  	if($reqrow->StaffNickname=='')
+  	  $FromTitle=$reqrow->StaffNameLast." ".$reqrow->StaffNameFirst;
+  	else
+  	  $FromTitle=$reqrow->StaffNickname." ".$reqrow->StaffNameLast;
+   
+  
+  	//create FIN. approver email 
+  	$SQL="SELECT Email FROM tblStaffInfo
+  	  WHERE LoginName='$FinApprover'";
+  	//echo "<BR>SQL=".$SQL;
+  	$result=mysqli_query($insightDBLink,$SQL);
+   	$row=mysqli_fetch_object($result);
+  	$recipient[]=$row->Email;
+  	
+  	
+  
+  
+  	$SQL="SELECT * FROM tblChqReq WHERE ID='$ID'";
+  	//echo "<BR>".$SQL;
+  	$sql_res=mysqli_query($insightDBLink,$SQL);
+ 	$matchrow=mysqli_fetch_object($sql_res);
+ 	
+ 	 // subject
+ 	 //===============================
+    	//modified by karen 2004-10-21
+    	if($matchrow->UrgentReason) $subject = "*** URGENT CASE *** ";
+    	//===============================
+    	
+ 	 $subject .= "Payment Requisition Application : ".$crref." is waiting for your approval (Financial)";
+
+	  // sender mail 
+	  $headers = $reqrow->Email;
+  
+  	
+	  // message
+	//========================================
+	//modified by karen 2004-10-21
+  	if($matchrow-->UrgentReason){
+  		$message .= "********************\r\n";
+  		$message .= "Urgent Case !!!!!!!\r\n";
+  		$message .= "********************\r\n";
+  	}
+	//========================================
+	  $message .= "This is the email application from ";
+	  $message .= $headers." who is waiting for your (Financial) approval\r\n\n";
+	  $message .= "Reference number : ";
+	  $message .= $crref."\r\n";
+	  $message .= "Request Date : ".$ReqDate."\r\n";
+	  $message .= "Requester : ".$FromTitle."\r\n\n";
+	  
+  	  $message .= "Type : $formtype";
+ 	  if($formtype=='Cost' || $formtype=='Cost_R' || $formtype=='General') $message .=" ($PurchaseType)";
+ 	  else if($formtype=='Capex'){
+   		$SQL="SELECT Name FROM tblCapexSer WHERE BudgetNo='$PurchaseID'";
+   		$c_res=mysqli_query($insightDBLink,$SQL);
+   		$c_row=mysqli_fetch_object($c_res);
+   		$message .=" ($c_row->Name)";
+   	 }
+  	 $message .= "\r\n";
+  	 $message .= "Amount : $Ccy $ChqAmt\r\n";
+  	 $message .= "Payment Description : ".$Description."\r\n";
+  
+  	 if($CircuitInfo=='Y'){
+  	    $SQL="SELECT ChqReqID, tblChqReqCost.Customer, tblCustomer.CustomerName,
+  	      tblChqReqCost.CircuitID, tblSale.CircuitPrefix, Amount 
+  	      FROM tblChqReqCost
+  	      LEFT JOIN tblCustomer ON tblChqReqCost.Customer=tblCustomer.ID
+  	      LEFT JOIN tblSale ON tblChqReqCost.CircuitID=tblSale.CircuitID
+  	      WHERE ChqReqID='$ID'";	
+              
+  	    $cir_result=mysqli_query($insightDBLink,$SQL);
+      
+  	    $number=mysqli_num_rows($cir_result);
+  	    if($number) {
+  	    		$message .="\nDestails: \r\n";
+  	    		$message .="============\r\n";
+  	    }
+      
+  	    while($row=mysqli_fetch_object($cir_result)){
+                  if($row->Customer=='CA_USE'){
+                      // get description
+                      $SQL="SELECT Description FROM tblIntUse WHERE ID='$row->CircuitID'";
+                      $des_res=mysqli_query($insightDBLink,$SQL);
+                      $des_row=mysqli_fetch_object($des_res);
+                      $CircuitName=$des_row->Description;
+                  }
+                  else{
+                      //Chk if it is BTNA Product
+                      $SQL="SELECT tblSale.ProductID, tblSale.siteserial, tblSale.serviceid, 
+                      		tblSale.serviceserial 
+                      		FROM tblSale
+            	  		WHERE CircuitID='$row->CircuitID'";
+            	  	
+            		  $btna_result=mysqli_query($insightDBLink,$SQL);
+            		  $btna_row=mysqli_fetch_object($btna_result);
+            		  
+            		  //modified by karen 2004-10-05
+            		  if($btna_row->siteserial && $btna_row->serviceid && $btna_row->serviceserial) $CircuitName=formServiceID($row->Customer,$btna_row->siteserial,$btna_row->serviceid,$btna_row->serviceserial);
+		  	  else $CircuitName=$row->Customer."-".$row->CircuitID."-".$row->CircuitPrefix;
+		  		  
+                      
+                  }
+                  
+  	          $message .="Customer: ".$row->CustomerName." : ".$CircuitName."\r\n";
+  	          $message .="Charge: ".$Ccy." ".number_format($row->Amount,2)."\r\n\n";
+                  
+                  
+  		}
+      
+      
+ 	 }
+  
+ 	 $message .= "Vendor : ".$Vendor."\r\n";
+ 	 if($Payee) $message .= "Payee : ".$Payee."\r\n";
+ 	 $message .= "Payment Due Date : ".$DueDate."\r\n";
+ 	 
+ 	 
+ 	 
+ 	 //=========================================
+     //modified by karen 2004-10-18
+     if(!$Appr1_Comments) $select_str=", Appr1_Comments";
+     if(!$Appr2_Comments) $select_str.=", Appr2_Comments";
+     if(!$Appr3_Comments) $select_str.=", Appr3_Comments";
+     if(!$FinAppr_Comments) $select_str.=", FinAppr_Comments";
+     
+     
+     $SQL="Select Veri_Comments, FinVeri_Comments $select_str
+     		FROM tblChqReq WHERE ID='$ID'";
+     $comment_res=mysqli_query($insightDBLink,$SQL);
+     $comment_row=mysqli_fetch_object($comment_res);
+     $Veri_Comments=$comment_row->Veri_Comments;
+     $FinVeri_Comments=$comment_row->FinVeri_Comments;
+     if(!$Appr1_Comments) $Appr1_Comments=$comment_row->Appr1_Comments;
+     if(!$Appr2_Comments) $Appr2_Comments=$comment_row->Appr2_Comments;
+     if(!$Appr3_Comments) $Appr3_Comments=$comment_row->Appr3_Comments;
+     if(!$FinAppr_Comments) $FinAppr_Comments=$comment_row->FinAppr_Comments;
+     
+     if($Veri_Comments) {
+    	$message .= "\nComments from verifier : ";
+    	$message .= $Veri_Comments."\r\n\n";
+     }
+     if($FinVeri_Comments) {
+    	$message .= "\nComments from financial verifier : ";
+    	$message .= $FinVeri_Comments."\r\n\n";
+      }
+      if($Appr1_Comments) {
+    	$message .= "\nComments from approver 1 : ";
+    	$message .= $Appr1_Comments."\r\n\n";
+      }
+      if($Appr2_Comments) {
+    	$message .= "\nComments from approver 2 : ";
+    	$message .= $Appr2_Comments."\r\n\n";
+      }
+      if($Appr3_Comments) {
+    	$message .= "\nComments from approver 3 : ";
+    	$message .= $Appr3_Comments."\r\n\n";
+      }
+      if($FinAppr_Comments) {
+    	$message .= "\nComments from financial approver : ";
+    	$message .= $FinAppr_Comments."\r\n\n";
+      }
+     //=========================================
+
+
+ 
+  	if($formtype=='Cost'){
+  		  $message .= "$server_path/eForm/Finance/CR/Cost_ShowSubmit.php?&ID=";
+ 	 }
+ 	 //modified by karen 20004-07-13
+ 	 else if($formtype=='Cost_R'){
+ 	 	$message .= "$server_path/eForm/Finance/CR/CostR_ShowSubmit.php?Act=view&ID=";
+ 	 	
+ 	 }
+ 	 //end - modified by karen 20004-07-13
+  	 else {
+  		  $message .= "$server_path/eForm/Finance/CR/ShowSubmit.php?&ID=";
+   	 }  
+  	 $message .= $ID."&Action=new&FinAppr=1&Frm=Outlook\r\n\n";
+  
+  
+  	 //==============================================
+  	 //modified by karen 2004-11-15
+  	 $message .= "For BlackBerry / Pocket PC user, please click below :\r\n";
+  	if($formtype=='Cost'){
+  		  $message .= "$server_path/eForm/Finance/CR/PktPC/Cost_ShowSubmit.php?&ID=";
+ 	 }
+ 	 //modified by karen 20004-07-13
+ 	 else if($formtype=='Cost_R'){
+ 	 	$message .= "$server_path/eForm/Finance/CR/PktPC/CostR_ShowSubmit.php?Act=view&ID=";
+ 	 }
+ 	 //end - modified by karen 20004-07-13
+  	 else {
+  		  $message .= "$server_path/eForm/Finance/CR/PktPC/ShowSubmit.php?&ID=";
+   	 }  
+  	 $message .= $ID."&Action=new&FinAppr=1\r\n\n";
+  	 //==============================================
+  	 
+ 	 // here I send the email
+ 	 if(smtp_mail($recipient, $subject, $message, $headers, $FromTitle)){
+ 	   $send=1;
+ 	  
+ 	 }else{
+ 	   $send=0;
+ 	 
+ 	}
+ 	
+ 	return $send;
+}
+//end modified by karen 2004-09-23  
+  
+//=========================================== 
+// modified by karen 2004-09-23
+// send to processor
+function EmailToProc(){
+  
+   
+   global $requester;
+   global $Fin_Verifier;
+   global $ID;
+   global $crref;
+   global $ReqDate;
+   global $PurchaseType;
+   global $PurchaseID;
+   global $Processor;
+   global $Processor_2;
+   global $PHP_AUTH_USER;
+   
+ 	global $Ccy;
+    	global $ChqAmt;
+    	global $Description;
+    	global $Vendor;
+    	global $Payee;
+    	global $DueDate;
+ 
+   global $Verifier;
+   global $server_path;
+   
+   
+   
+    
+   // get requester location currency
+   $SQL="SELECT tblCountry.Currency AS Ccy FROM tblStaffInfo 
+   	LEFT JOIN tblCountry on OfficeLocation=tblCountry.ID 
+   	WHERE LoginName='$requester'";
+   $ccy_result=mysqli_query($insightDBLink,$SQL);
+   $ccy_row=mysqli_fetch_object($ccy_result);
+  
+  //get requester email
+  $SQL="SELECT Email, StaffNameFirst, StaffNameLast, StaffNickname 
+  	  FROM tblStaffInfo
+  	  WHERE LoginName='$requester'";
+  $result=mysqli_query($insightDBLink,$SQL);  
+  $reqrow=mysqli_fetch_object($result);
+  if($reqrow->StaffNickname=='')
+  	  $FromTitle=$reqrow->StaffNameLast." ".$reqrow->StaffNameFirst;
+  else
+  	  $FromTitle=$reqrow->StaffNickname." ".$reqrow->StaffNameLast;
+  
+   //get processor email
+   //get requester name & email
+   $SQL="SELECT StaffNameFirst, StaffNameLast, StaffNickname, Email  
+   	   FROM tblStaffInfo
+   	   WHERE LoginName='$Processor'";
+      
+   $proc_result=mysqli_query($insightDBLink,$SQL);
+   $proc_row=mysqli_fetch_object($proc_result);
+   $proc_email=$proc_row->Email;
+   $recipient[] = $proc_email;
+   
+   //get payment processor email
+   //get requester name & email
+   $SQL="SELECT StaffNameFirst, StaffNameLast, StaffNickname, Email  
+   	   FROM tblStaffInfo
+   	   WHERE LoginName='$Processor_2'";
+      
+   $proc_result=mysqli_query($insightDBLink,$SQL);
+   $proc_row=mysqli_fetch_object($proc_result);
+   $proc_email=$proc_row->Email;
+   $recipient[] = $proc_email;
+   //==============================================
+    
+   $SQL="SELECT * FROM tblChqReq WHERE ID='$ID'";
+   //echo "<BR>".$SQL;
+   $sql_res=mysqli_query($insightDBLink,$SQL);
+   $approw=mysqli_fetch_object($sql_res);
+   
+   $Type=$approw->Type;
+   
+   // subject
+   //===============================
+   //modified by karen 2004-10-21
+   if($approw->UrgentReason) $subject = "*** URGENT CASE *** ";
+   //===============================
+   
+   
+   $subject .= "Payment Requisition : ".$crref." is waiting for your process";
+
+   // sender mail 
+   $headers = $reqrow->Email;
+  
+   // message
+   //========================================
+   //modified by karen 2004-10-21
+    if($approw->UrgentReason){
+  	$message .= "********************\r\n";
+  	$message .= "Urgent Case !!!!!!!\r\n";
+  	$message .= "********************\r\n";
+    }
+   //========================================
+   
+   $message .= "This is the email application from ";
+  
+  $message .= $headers." who is waiting for your process\r\n\n";
+  
+  $message .= "Reference number : ";
+  $message .= $crref."\r\n";
+  $message .= "Request Date : ".$ReqDate."\r\n";
+  $message .= "Requester : ".$FromTitle."\r\n\n";
+   $message .= "Type : $Type";
+ 	  if($Type=='Cost' || $Type=='Cost_R' || $Type=='General') $message .=" ($PurchaseType)";
+ 	  else if($Type=='Capex'){
+   		$SQL="SELECT Name FROM tblCapexSer WHERE BudgetNo='$PurchaseID'";
+   		$c_res=mysqli_query($insightDBLink,$SQL);
+   		$c_row=mysqli_fetch_object($c_res);
+   		$message .=" ($c_row->Name)";
+   	 }
+  	 $message .= "\r\n";
+  	 $message .= "Amount : $Ccy $ChqAmt\r\n";
+  	 $message .= "Payment Description : ".$Description."\r\n";
+  
+  	 if($approw->CircuitInfo=='Y'){
+  	    $SQL="SELECT ChqReqID, tblChqReqCost.Customer, tblCustomer.CustomerName,
+  	      tblChqReqCost.CircuitID, tblSale.CircuitPrefix, Amount 
+  	      FROM tblChqReqCost
+  	      LEFT JOIN tblCustomer ON tblChqReqCost.Customer=tblCustomer.ID
+  	      LEFT JOIN tblSale ON tblChqReqCost.CircuitID=tblSale.CircuitID
+  	      WHERE ChqReqID='$ID'";	
+              
+  	    $cir_result=mysqli_query($insightDBLink,$SQL);
+      
+  	    $number=mysqli_num_rows($cir_result);
+  	    if($number) {
+  	    		$message .="\nDestails: \r\n";
+  	    		$message .="============\r\n";
+  	    }
+      
+  	    while($row=mysqli_fetch_object($cir_result)){
+                  if($row->Customer=='CA_USE'){
+                      // get description
+                      $SQL="SELECT Description FROM tblIntUse WHERE ID='$row->CircuitID'";
+                      $des_res=mysqli_query($insightDBLink,$SQL);
+                      $des_row=mysqli_fetch_object($des_res);
+                      $CircuitName=$des_row->Description;
+                  }
+                  else{
+                      //Chk if it is BTNA Product
+                      $SQL="SELECT tblSale.ProductID, tblSale.siteserial, tblSale.serviceid, 
+                      		tblSale.serviceserial 
+                      		FROM tblSale
+            	  		WHERE CircuitID='$row->CircuitID'";
+            	  	
+            		  $btna_result=mysqli_query($insightDBLink,$SQL);
+            		  $btna_row=mysqli_fetch_object($btna_result);
+            		  
+            		  //modified by karen 2004-10-05
+            		  if($btna_row->siteserial && $btna_row->serviceid && $btna_row->serviceserial) $CircuitName=formServiceID($row->Customer,$btna_row->siteserial,$btna_row->serviceid,$btna_row->serviceserial);
+		  		  else $CircuitName=$row->Customer."-".$row->CircuitID."-".$row->CircuitPrefix;
+		  		  
+                      
+                  }
+                  
+  	          $message .="Customer: ".$row->CustomerName." : ".$CircuitName."\r\n";
+  	          $message .="Charge: ".$Ccy." ".number_format($row->Amount,2)."\r\n\n";
+                  
+                  
+  		}
+      
+      
+ 	 }
+  
+ 	 $message .= "Vendor : ".$Vendor."\r\n";
+ 	 if($Payee) $message .= "Payee : ".$Payee."\r\n";
+ 	 $message .= "Payment Due Date : ".$DueDate."\r\n";
+ 
+ //=========================================
+     //modified by karen 2004-10-18
+     if(!$Appr1_Comments) $select_str=", Appr1_Comments";
+     if(!$Appr2_Comments) $select_str.=", Appr2_Comments";
+     if(!$Appr3_Comments) $select_str.=", Appr3_Comments";
+     if(!$FinAppr_Comments) $select_str.=", FinAppr_Comments";
+     
+     
+     $SQL="Select Veri_Comments, FinVeri_Comments $select_str
+     		FROM tblChqReq WHERE ID='$ID'";
+     $comment_res=mysqli_query($insightDBLink,$SQL);
+     $comment_row=mysqli_fetch_object($comment_res);
+     $Veri_Comments=$comment_row->Veri_Comments;
+     $FinVeri_Comments=$comment_row->FinVeri_Comments;
+     if(!$Appr1_Comments) $Appr1_Comments=$comment_row->Appr1_Comments;
+     if(!$Appr2_Comments) $Appr2_Comments=$comment_row->Appr2_Comments;
+     if(!$Appr3_Comments) $Appr3_Comments=$comment_row->Appr3_Comments;
+     if(!$FinAppr_Comments) $FinAppr_Comments=$comment_row->FinAppr_Comments;
+     
+     if($Veri_Comments) {
+    	$message .= "\nComments from verifier : ";
+    	$message .= $Veri_Comments."\r\n\n";
+     }
+     if($FinVeri_Comments) {
+    	$message .= "\nComments from financial verifier : ";
+    	$message .= $FinVeri_Comments."\r\n\n";
+      }
+      if($Appr1_Comments) {
+    	$message .= "\nComments from approver 1 : ";
+    	$message .= $Appr1_Comments."\r\n\n";
+      }
+      if($Appr2_Comments) {
+    	$message .= "\nComments from approver 2 : ";
+    	$message .= $Appr2_Comments."\r\n\n";
+      }
+      if($Appr3_Comments) {
+    	$message .= "\nComments from approver 3 : ";
+    	$message .= $Appr3_Comments."\r\n\n";
+      }
+      if($FinAppr_Comments) {
+    	$message .= "\nComments from financial approver : ";
+    	$message .= $FinAppr_Comments."\r\n\n";
+      }
+     //=========================================
+ 
+  if($approw->Type=='Cost'){
+  	  $message .= "$server_path/eForm/Finance/CR/Cost_ShowApprove.php?ID=";
+  }
+   else {
+  	  $message .= "$server_path/eForm/Finance/CR/ShowApprove.php?ID=";
+   }  
+   $message .= $ID."&Action=new&Frm=Outlook\r\n\n";
+ 
+ 
+ 	 // here I send the email
+ 	 if(smtp_mail($recipient, $subject, $message, $headers, $FromTitle)){
+ 	   $send=1;
+ 	  
+ 	 }else{
+ 	   $send=0;
+ 	 
+ 	}
+ 	
+ 	return $send;
+  
+  }
+?>
+
+
+
+<HTML>
+<HEAD>	
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html;">
+<LINK REL="STYLESHEET" TYPE="text/css" HREF="<?php echo $insight_root?>/mainStyle.css">
+
+<title>Payment Requisition Application</title>	
+</head>
+	
+<body text="Black" bgcolor="#FFFFFF" link="Black" vlink="#333333" 
+alink="#336699" >
+<center>
+<?php 
+  if(trim($Action)=='approve'){
+    echo "<font>The payment Requisition Application with reference number ".$matchrow->CRRefNo." has been approved.</font>";
+  }else if(trim($Action)=='deny'){
+    echo "<font>The Payment Requisition Application with reference number ".$matchrow->CRRefNo." has been denied.</font>";  
+  }else if(trim($Action)=='hold'){
+    echo "<font>The Payment Requisition Application with reference number ".$matchrow->CRRefNo." has been held.</font>";  
+  }
+ 
+?>
+</center>
+
+</BODY>
+</HTML>

@@ -1,0 +1,17 @@
+{
+  "name": "vendor_name/invoice-settlement",
+  "description": "description",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "small",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+    "php": "7.1.33",
+    "google/cloud-pubsub": "^1.30",
+    "spatie/async": "^1.5"
+  }
+}

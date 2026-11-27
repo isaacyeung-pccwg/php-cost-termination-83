@@ -1,0 +1,1113 @@
+
+<STYLE type="text/css">
+
+
+p {
+   font-size : 11pt;
+   line-height : 100%;
+   font-family : Arial }
+
+TD {
+   font-size : 11pt;
+   line-height : 100%;
+   font-family : Arial }
+
+A:link {
+  text-decoration : none;
+  color : #0080FF }
+
+A:visited {
+  text-decoration : none;
+  color : #0080FF }
+
+A:active {
+  color : red }
+
+A:hover {
+  text-decoration : underline;
+  color : orange }
+
+
+A.menu:link {
+  text-decoration : none;
+  text-decoration : underline;
+  color : #000000 }
+
+A.menu:visited {
+  text-decoration : none;
+  text-decoration : underline;
+  color : #000000 }
+
+A.menu:active {
+  color : red }
+
+A.menu:hover {
+  text-decoration : underline;
+  color : red }
+ 
+
+  
+.Title {
+		font-size: 9pt;
+		font-weight: bold;
+		font-style: normal;
+}
+
+BODY {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+}
+
+PRE {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+}
+
+INPUT {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+}
+
+TABLE {
+		padding-left:5px;
+		padding-right: 5px;
+}
+
+TEXTAREA {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+}
+
+TD {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-style: normal;
+		top: 0px;
+}
+
+TH {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #6699CC;
+		text-align: left;
+		padding-left: 5px;
+		text-indent: 5px;
+}
+
+.SELECT_W {
+		font-size: 10pt;
+		width: 270px;
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+}
+SELECT {
+		font-size: 10pt;
+}
+
+
+.SELECT_SMALL {
+		font-size: 8pt;
+	
+}
+
+
+SUP {	
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 8pt;
+		font-weight: medium;
+}
+
+HR	{
+		size: 1pt;
+}
+
+.Border {
+		
+}
+
+.LogBorder {
+		
+}
+
+.BorderON {
+	border-top: ridge;
+	border-bottom: ridge;
+	border-left: ridge;
+	border-right: ridge;
+	border-width: thin;
+}
+
+.BorderOFF {
+}
+
+.ButtonSmall {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 25px;
+}
+
+.ButtonMedSmall {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 30px;
+}
+
+.ButtonResetSize {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 55px;
+}
+
+.Button {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 68px;
+}
+
+.ButtonLarge {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 90px;
+}
+
+.ButtonMedLarge {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 100px;
+}
+
+.ButtonXLarge {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 175px;
+}
+
+.ButtonFirm {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 65px;
+		
+}
+
+.ButtonCustom {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+		width: 100px;
+}
+
+.ButtonFlex {
+		font-size: 9pt;
+		color: "#000000";
+		background: "#D3D3D3";
+		cursor: hand;
+}
+
+.Chart {
+		background: #6699CC;
+		border: none;
+		padding: 0px;
+}
+
+.Content {
+		
+		background: #E0E0E0;
+}
+
+.TContent {
+		
+		background: #E0E0E0;
+}
+
+.FaultTHeader {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 8pt;
+		font-weight: bold;
+		color: #FFFFFF;
+		background: #000066;
+}
+
+
+.SmallTHeader {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 7pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #3399FF;
+}
+
+.THeader {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #3399FF;
+}
+
+
+.TOdd {
+		
+		background: #F1F2F2;
+}
+
+.TEven {
+		
+		background: #D5E5F4;
+}
+
+.TOdd2 {
+		
+		background: #CCCCCC;
+}
+
+.TEven2 {
+		
+		background: #D1D1D1;
+}
+
+.TEven3 {
+		
+		background: #e0e0e0;
+}
+
+.TEven4 {
+		background: #FB3D4F;
+
+}
+
+.TOdd4 {
+		background: #F9A5AD;
+
+}
+
+.DetailList {
+		background: #ffffcc;
+
+}
+
+.Contrast {
+		
+		background: #CCCCCC;
+}
+
+.Content2 {
+		
+		background: "#FFFFFF";
+		border-top: ridge;
+		border-bottom: ridge;
+		border-left: ridge;
+		border-right: ridge;
+		border-width: thin;
+}
+
+.Flush {
+		padding-left: 0px;
+		padding-right: 0px;
+		margin-left: 0px;
+		margin-right: 0px;
+		border-left: none;
+		border-right: none;
+		text-align:	left;
+}
+
+.Right {
+		text-align:	right;
+}
+
+.Indent {
+			text-indent: 5px;
+			padding-left: 5px;
+			font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+			font-size: 9pt;
+			margin-left: 1px;
+}
+
+.List {
+		padding-left: 1px;
+		padding-right: 0px;
+		margin-left: 0px;
+		margin-right: 0px;
+		border-left: none;
+		border-right: none;
+		border-top: none;
+		border-bottom: none;
+		text-indent: 1px;
+}
+
+.Title {
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+}
+
+.W20 {
+		position: relative;
+		width: 20px;
+}
+
+.W25 {
+		position: relative;
+		width: 25px;
+}
+
+.W30B {
+		position: relative;
+		width: 30px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+.W30S_sm {
+		position: relative;
+		width: 30px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:18px;
+}
+
+.W40S_sm {
+		position: relative;
+		width: 40px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:18px;
+}
+
+.W50 {
+		position: relative;
+		width: 50px;
+}
+
+.W50B {
+		position: relative;
+		width: 50px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W50S {
+		position: relative;
+		width: 50px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:22px;
+}
+
+.W50S_sm {
+		position: relative;
+		width: 50px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:18px;
+}
+
+.W75S_sm {
+		position: relative;
+		width: 75px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:20px;
+}
+.W85S_sm {
+		position: relative;
+		width: 85px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:20px;
+}
+.W65S {
+		position: relative;
+		width: 65px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:22px;
+}
+
+.W65 {
+		position: relative;
+		width: 65px;
+}
+
+
+.W75 {
+		position: relative;
+		width: 75px;
+}
+
+.W75B {
+		position: relative;
+		width: 75px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W80B {
+		position: relative;
+		width: 80px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W85B {
+		position: relative;
+		width: 85px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+
+.W100 {
+		position: relative;
+		width: 100px;
+}
+
+
+
+.W100B {
+		position: relative;
+		width: 100px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11pt height:22px;
+}
+
+.W100B_r {
+		position: relative;
+		width: 100px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11pt height:22px;
+		text-align: right
+}
+
+.W110B {
+		position: relative;
+		width: 110px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11pt height:22px;
+}
+
+.W40B_sm {
+		position: relative;
+		width: 40px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W50B_sm {
+		position: relative;
+		width: 50px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W75B_sm {
+		position: relative;
+		width: 75px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+
+
+.W80B_sm {
+		position: relative;
+		width: 80px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W85B_sm {
+		position: relative;
+		width: 85px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W60B_sm {
+		position: relative;
+		width: 60px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+
+.W65B_sm {
+		position: relative;
+		width: 65px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W70B_sm {
+		position: relative;
+		width: 70px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W100B_sm {
+		position: relative;
+		width: 100px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W100B_smh {
+		position: relative;
+		width: 100px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:60px;
+}
+
+
+.W110B_sm {
+		position: relative;
+		width: 110px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+.W100B_smr {
+		position: relative;
+		width: 100px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+		text-align: right
+}
+.W150B_smr {
+		position: relative;
+		width: 150px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+		text-align: right
+}
+
+.W125B_sm {
+		position: relative;
+		width: 125px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W150B_sm2 {
+		position: relative;
+		width: 150px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; 
+}
+
+.W140B_sm {
+		position: relative;
+		width: 140px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W150B_sm {
+		position: relative;
+		width: 150px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:18px;
+}
+
+
+.W170B_sm {
+		position: relative;
+		width: 170px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+
+.W120 {
+		position: relative;
+		width: 120px;
+}
+
+.W125B {
+		position: relative;
+		width: 125px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W150 {
+		position: relative;
+		width: 150px;
+}
+
+.W150B {
+		position: relative;
+		width: 150px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W175 {
+		position: relative;
+		width: 175px;
+}
+
+.W172B {
+		position: relative;
+		width: 172px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W175B {
+		position: relative;
+		width: 175px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W200B_sm {
+		position: relative;
+		width: 200px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:18px;
+}
+
+.W280B_sm {
+		position: relative;
+		width: 280px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:18px;
+}
+
+.W230B_sm {
+		position: relative;
+		width: 230px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:18px;
+}
+
+
+.W200 {
+		position: relative;
+		width: 200px;
+}
+
+.W200B {
+		position: relative;
+		width: 200px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+		
+}
+
+
+
+.W220S {
+		position: relative;
+		width: 220px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:22px;
+}
+
+.W160S {
+		position: relative;
+		width: 160px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8 pt; height:22px;
+}
+.W250 {
+		position: relative;
+		width: 250px;
+}
+
+.W250B {
+		position: relative;
+		width: 250px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W275 {
+		position: relative;
+		width: 275px;
+}
+
+.W275B {
+		position: relative;
+		width: 275px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+
+}
+
+.W300 {
+		position: relative;
+		width: 300px;
+}
+
+.W300B {
+		position: relative;
+		width: 300px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W300B_sm {
+		position: relative;
+		width: 300px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+.W350 {
+		position: relative;
+		width: 350px;
+}
+
+.W350B {
+		position: relative;
+		width: 350px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W400 {
+		position: relative;
+		width: 400px;
+}
+
+.W400B {
+		position: relative;
+		width: 400px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.W400B_sm {
+		position: relative;
+		width: 400px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:8pt; height:20px;
+}
+
+
+.W500 {
+		position: relative;
+		width: 500px;
+}
+
+
+.W450B {
+		position: relative;
+		width: 450px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+.W500B {
+		position: relative;
+		width: 500px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+.W550B {
+		position: relative;
+		width: 550px;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+.W950B {
+		position: relative;
+		width: 950;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+.CalendarTABLE {
+		padding-left: 0px;
+		padding-right: 2px;
+		border-top: ridge;
+		border-bottom: ridge;
+		border-left: ridge;
+		border-right: ridge;
+		border-width: thin;
+}
+
+.CalendarTD {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		line-height: 12pt;
+		font-style: normal;
+}
+
+.CalendarTH {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #3399FF;
+
+}
+
+.CalendarTHG {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #339966;
+
+}
+
+.CalendarTHP {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #FF9900;
+
+}
+
+.CalendarTHO {
+		font-family: "MS Sans Serif",Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #FFFFFF;
+		background: #FF9933;
+
+}
+
+.Sunday {
+		color: Firebrick;
+		link: Firebrick;
+		visited: Firebrick;
+		active: Firebrick;
+}
+
+.NonSunday {
+		color: Black;
+		link: Black;
+		visited: Black;
+		active: Black;
+}
+
+.WCalendarTABLE {
+		padding-left: 0px;
+		padding-right: 0px;
+		margin-left: 0px;
+		margin-right: 0px;
+}
+
+.UnRead {
+		color: #339900;
+		link: #339900;
+		visited: #339900;
+		active: #339900;
+}
+
+.UnConfirmed {
+		color: #FFCC66;
+		link: #FFCC66;
+		visited: #FFCC66;
+		active: #FFCC66;
+}
+.inheadmcurrent { font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 8pt; color: #000000 }
+.intexthead { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; color: #000000 }
+.intext { font-family: Arial, Helvetica, sans-serif; font-size: 8pt; color: #000000 }
+
+.hand {cursor: hand ;}
+
+.cfont {
+   font-size : 9pt;
+   line-height : 150%;
+   font-family : Arial;
+   font-weight : bold; }
+   
+.mfont {
+   font-size : 10pt;
+   line-height : 150%;
+   font-family : Arial;
+   font-weight : bold; }
+   
+.bigfont {
+   font-size : 30pt;
+   line-height : 150%;
+   font-family : Arial;
+   font-weight : bold; }
+   
+.midfont {
+   font-size : 15pt;
+   line-height : 150%;
+   font-family : Arial;
+   font-weight : bold; }
+   
+.SELECT {
+		position: relative;
+		font-family:Arial, Helvetica, sans-serif;
+		font-size:11 pt height:22px;
+}
+
+.address {  font-family: Arial, Helvetica, sans-serif; line-height: 15px; color: #000000}
+
+.HL {
+		
+		background: #F8E5E5;
+}
+
+.rightalign {  font-family: Arial; font-size: 14px; font-style: bold; text-align: right}
+
+
+.formTitle {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 9pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #000000;
+		background: #E0E0E0;
+}
+.formData {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 9pt;
+		font-weight: normal;
+		font-style: normal;
+		color: #000000;
+		background: #E0E0E0;
+}
+
+.txtTitle {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #000000;
+		background: #FFFFFF;
+}
+
+.txtTitle_sm {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 8pt;
+		font-weight: bold;
+		font-style: normal;
+		color: #000000;
+		background: #FFFFFF;
+}
+.txtData {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 10pt;
+		font-weight: normal;
+		font-style: normal;
+		color: #000000;
+		background: #FFFFFF;
+}
+
+.RptHeader {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	color: #000000;
+	background-color: #C7C8C7;
+}
+
+.RptData {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: normal;
+	color: #000000;
+}
+
+.RptData1 {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: normal;
+	color: #000000;
+	background-color: #FFFF99;
+}
+
+.RptQtrData {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	color: #000000;
+	background-color: #FFFF00;
+}
+
+.RptYrData {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	color: #000000;
+	background-color: #EFEFEF;
+}
+
+.RptProdTotalData {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	color: #FFFFFF;
+	background-color: #3333FF;
+}
+
+.RptTotalData {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	color: #000000;
+	background-color: #FF00FF;
+}
+
+.RptAllTotalData {
+	font-family: Arial,Geneva,sans-serif;
+	font-size: 8pt;
+	font-weight: bold;
+	color: #000000;
+	background-color: #DFE3DF;
+}
+
+.warn {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 9pt;
+		font-weight: normal;
+		font-style: normal;
+		color: #FF0000;
+}
+</STYLE>
+
+.DGheader {  background-color: 999999; font-family: Arial; font-size: 12px; font-style: normal; color: #FFFFFF; font-weight: bold}
+.DGHeader {  font-family: Arial; font-size: 12px; font-style: normal; font-weight: bold; color: #FFFFFF; background-color: #999999}
+.site {  background-color: #E3C586; font-family: Arial; font-size: 12px; color: #000000; font-weight: bold}
+.CostSumH {  font-family: Arial; font-size: 11px; font-style: normal; font-weight: bold; background-color: #0033FF; color: #FFFFFF}
+.CostSumC {  font-family: Arial; font-size: 10px; font-style: normal; font-weight: normal; color: #000000; vertical-align: top; background-position: top; clip:  rect(   )}
+.CostTypeH {  font-family: Arial; color: #0000CC; font-size: 11px; font-style: normal; font-weight: bold}
+.CostM {  font-family: Arial; font-size: 12px; font-style: normal; line-height: normal; font-weight: normal}
+
+.GreenHeader {
+		font-family: Arial,Geneva,sans-serif;
+		font-size: 8pt;
+		font-weight: bold;
+		color: #FFFFFF;
+		background: #024845;
+}
+
+TR.SH {
+	BACKGROUND-COLOR: #C3D6E6;
+}
+
+TABLE.Mtable TD {
+	border-bottom:1px solid #C1CDD8;
+}
+
+                
+.readonly_input {
+        background-color: #CCCCCC;
+        color: #606060;
+}
+
